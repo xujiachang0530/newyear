@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050512">
+  <meta name="color-scheme" content="dark">
+  <title>2027 跨年倒计时 · 向新一年再近一步</title>
+  <meta name="description" content="距离 2027 年 1 月 1 日 00:00（北京时间）还有多久？一起倒计时，看一场属于新年的烟花。">
+  <meta property="og:title" content="2027 跨年倒计时 · 向新一年再近一步">
+  <meta property="og:description" content="距离 2027 年 1 月 1 日 00:00（北京时间）还有多久？一起倒计时，看一场属于新年的烟花。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xujiachang0530.github.io/newyear/">
+  <link rel="canonical" href="https://xujiachang0530.github.io/newyear/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2307071a'/%3E%3Cpath d='M32 7l6.6 18.4L57 32l-18.4 6.6L32 57l-6.6-18.4L7 32l18.4-6.6z' fill='%23ffd27a'/%3E%3Ccircle cx='47' cy='15' r='3' fill='%23ff7e8a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body data-phase="countdown">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="stars" id="stars"></div>
+    <div class="shooting-star shooting-star-1"></div>
+    <div class="shooting-star shooting-star-2"></div>
+    <div class="horizon"></div>
+    <div class="grain"></div>
+  </div>
+
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="screen-flash" id="screenFlash" aria-hidden="true"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="2027 跨年倒计时">
+      <svg class="brand-star" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff5dc"/>
+            <stop offset="0.55" stop-color="#ffd68a"/>
+            <stop offset="1" stop-color="#ff8a7a"/>
+          </linearGradient>
+        </defs>
+        <path d="M16 2.5l3.5 10L29.5 16l-10 3.5L16 29.5l-3.5-10L2.5 16l10-3.5z" fill="url(#brandGold)"/>
+        <circle cx="25" cy="7" r="1.8" fill="#ffe9c0"/>
+      </svg>
+      <span class="brand-name">NEW YEAR</span>
+      <span class="brand-year">2027</span>
+    </a>
+
+    <div class="header-actions">
+      <span class="tz-pill"><span class="tz-dot"></span>北京时间 · UTC+8</span>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="关闭音效">
+        <span class="sound-icon" aria-hidden="true">
+          <svg class="sound-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.2v5.6h3.6l4.9 4V5.2l-4.9 4H4z" fill="currentColor" stroke="none"/>
+            <path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.7 5.9a8.7 8.7 0 0 1 0 12.2"/>
+          </svg>
+          <svg class="sound-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.2v5.6h3.6l4.9 4V5.2l-4.9 4H4z" fill="currentColor" stroke="none"/>
+            <path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>
+          </svg>
+        </span>
+        <span class="sound-text">声音</span>
+        <span class="sound-state" id="soundState">开</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="main">
+    <section class="scene countdown-scene" id="countdownView" aria-labelledby="countdownTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span>2026 → 2027 · 跨年倒计时</p>
+        <h1 class="hero-title" id="countdownTitle" tabindex="-1">向新一年<br><span class="title-gradient">再近一步</span></h1>
+        <div class="hero-footer">
+          <div class="hero-year" aria-hidden="true">2027</div>
+          <p class="hero-lead">时间正在翻页，<br>所有的奔赴终将抵达。</p>
+        </div>
+      </div>
+
+      <div class="countdown-panel">
+        <div class="panel-head">
+          <span class="panel-kicker" id="panelKicker">目标时刻 · 北京时间</span>
+          <span class="panel-date">2027.01.01 <b>00:00</b></span>
+        </div>
+
+        <p class="panel-caption" id="panelCaption">距离新年还有</p>
+
+        <div class="countdown" id="countdown" role="timer" aria-label="距离 2027 年 1 月 1 日 0 点（北京时间）还有">
+          <div class="time-unit">
+            <div class="time-card"><span class="time-value" id="days">00</span></div>
+            <span class="unit-label">天</span>
+          </div>
+          <div class="time-unit">
+            <div class="time-card"><span class="time-value" id="hours">00</span></div>
+            <span class="unit-label">时</span>
+          </div>
+          <div class="time-unit">
+            <div class="time-card"><span class="time-value" id="minutes">00</span></div>
+            <span class="unit-label">分</span>
+          </div>
+          <div class="time-unit time-unit-seconds">
+            <div class="time-card"><span class="time-value" id="seconds">00</span></div>
+            <span class="unit-label">秒</span>
+          </div>
+        </div>
+
+        <div class="year-progress">
+          <div class="progress-meta">
+            <span>2026 年进度</span>
+            <strong id="progressLabel">0.00%</strong>
+          </div>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-label="2026 年进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="panel-cta">
+          <button class="btn btn-test" id="testBtn" type="button">
+            <span class="btn-label" id="testBtnLabel">一键测试跨年</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h13M12.5 6l6 6-6 6"/>
+              </svg>
+            </span>
+          </button>
+          <p class="btn-hint" id="testHint">点击即开始最后 3 秒倒数，自动进入跨年时刻</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene celebration-scene" id="celebrationView" aria-labelledby="celebrationTitle" aria-hidden="true" inert>
+      <div class="celebration-year" aria-hidden="true">2027</div>
+      <div class="celebration-content">
+        <p class="celebration-kicker">
+          <span class="kicker-line" aria-hidden="true"></span>
+          <span>HAPPY NEW YEAR · 2027</span>
+          <span class="kicker-line" aria-hidden="true"></span>
+        </p>
+        <h1 class="celebration-title" id="celebrationTitle" tabindex="-1">新年快乐</h1>
+        <p class="celebration-sub">愿新岁胜旧年，所求皆如愿，所行化坦途。</p>
+        <p class="celebration-sign">2027，请多指教。</p>
+        <div class="celebration-actions">
+          <button class="btn btn-primary" id="replayBtn" type="button">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 11a8 8 0 1 0-2.35 6.65M20 5v6h-6"/>
+              </svg>
+            </span>
+            <span class="btn-label">重温跨年</span>
+          </button>
+          <button class="btn btn-ghost" id="resetBtn" type="button" hidden>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>
+              </svg>
+            </span>
+            <span class="btn-label">返回真实倒计时</span>
+          </button>
+        </div>
+        <p class="celebration-note" id="celebrationNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-brand">NEW YEAR · 2027</span>
+    <span class="footer-quote">星光不问赶路人，时光不负有心人</span>
+  </footer>
+
+  <div class="sr-only" id="srStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">请启用 JavaScript 以查看实时倒计时和跨年烟花。</div>
+  </noscript>
+</body>
+</html>
