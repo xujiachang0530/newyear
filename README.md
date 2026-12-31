@@ -4,6 +4,8 @@
 
 **在线体验：** <https://xujiachang0530.github.io/newyear/>
 
+![2027 跨年庆祝效果预览](preview.png)
+
 ## 功能亮点
 
 - **实时倒计时**：天 / 时 / 分 / 秒精确倒数至 `2027-01-01T00:00:00+08:00`，不受访问者设备时区影响；标签页切到后台再回来会自动校准。
@@ -54,6 +56,7 @@ newyear/
 ├── index.html    # 页面结构
 ├── styles.css    # 星夜极光视觉、倒计时面板与响应式样式
 ├── app.js        # 倒计时逻辑、测试时间线、焰火/彩带/音效合成
+├── preview.png   # 跨年庆祝效果截图
 ├── .nojekyll     # 告诉 GitHub Pages 原样发布静态文件
 └── README.md
 ```
