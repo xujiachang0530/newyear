@@ -505,6 +505,67 @@ body[data-phase="celebration"] .fx-canvas {
   display: block;
 }
 
+.test-dot {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: -4px -6px -4px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.test-dot[hidden] {
+  display: none;
+}
+
+.test-dot::before {
+  width: 8px;
+  height: 8px;
+  content: "";
+  background: var(--coral);
+  border: 1px solid rgba(255, 240, 220, 0.55);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 143, 130, 0.1), 0 0 12px rgba(255, 143, 130, 0.7);
+  opacity: 0.78;
+  transition: transform 0.25s var(--ease), opacity 0.25s ease, box-shadow 0.25s ease;
+}
+
+.test-dot:hover::before,
+.test-dot:focus-visible::before {
+  opacity: 1;
+  box-shadow: 0 0 0 4px rgba(255, 214, 138, 0.16), 0 0 16px rgba(255, 143, 130, 0.95);
+  transform: scale(1.35);
+}
+
+.test-dot:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.test-dot[disabled] {
+  cursor: progress;
+}
+
+.test-dot[disabled]::before {
+  background: var(--gold);
+  opacity: 1;
+  animation: dot-breathe 0.8s ease-in-out infinite;
+}
+
+@keyframes dot-breathe {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
 @keyframes star-pulse {
   0%,
   100% {

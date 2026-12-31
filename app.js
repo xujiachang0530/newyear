@@ -78,9 +78,7 @@
       progressLabel: $("progressLabel"),
       progressTrack: $("progressTrack"),
       progressFill: $("progressFill"),
-      testBtn: $("testBtn"),
-      testBtnLabel: $("testBtnLabel"),
-      testHint: $("testHint"),
+        testBtn: $("testBtn"),
       celebrationTitle: $("celebrationTitle"),
       replayBtn: $("replayBtn"),
       resetBtn: $("resetBtn"),
@@ -976,12 +974,12 @@
 
   function updateTestUi() {
     dom.body.classList.toggle("is-testing", state.testMode && state.phase === "countdown");
+    dom.testBtn.hidden = state.phase === "celebration";
     dom.testBtn.disabled = state.testMode;
-    dom.testBtnLabel.textContent = state.testMode ? "即将跨年…" : "一键测试跨年";
     dom.testBtn.setAttribute("aria-busy", String(state.testMode));
-    dom.testHint.textContent = state.testMode
-      ? "演示进行中 · 真实跨年倒计时不受影响"
-      : "点击即开始最后 3 秒倒数，自动进入跨年时刻";
+    const testLabel = state.testMode ? "演示进行中，即将跨年" : "一键测试跨年（演示）";
+    dom.testBtn.setAttribute("aria-label", testLabel);
+    dom.testBtn.title = state.testMode ? "演示进行中，即将跨年" : "测试跨年（演示）";
   }
 
   function playCelebrationEffects() {
